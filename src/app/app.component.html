@@ -1,0 +1,27 @@
+@if (showLayout) {
+  <div class="app-container">
+    <header class="header">
+      <h1>User Management</h1>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </header>
+    @if (loadingService.isLoading$ | async) {
+      <div class="global-loader">Loading Users..</div>
+    }
+
+    <div class="body-container">
+      <aside class="sidebar">
+        <ul>
+          <li routerLink="/dashboard">Dashboard</li>
+          <li routerLink="/users">Users</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+}
+@if (!showLayout) {
+  <router-outlet></router-outlet>
+}

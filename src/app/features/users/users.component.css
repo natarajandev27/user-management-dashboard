@@ -1,0 +1,85 @@
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+form  input {
+    margin-left: 10px;
+}
+#name, #email {
+    margin-left: 18px;
+}
+.p-button-secondary {
+    margin-left: 30px;
+}
+.user-card {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    background: white;
+    box-shadow: 0px 1px 3px rgba(0,0,0,0.05);
+}
+
+.user-card:hover {
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.user-email {
+    color: #888;
+    font-size: 13px;
+    margin: 4px 0 0 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.toolbar input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 14px;
+}
+
+.toolbar input:focus {
+    outline: none;
+    border-color: rgb(93,93,214);
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.user-email {
+    color: #888;
+    font-size: 13px;
+    margin: 4px 0 0 0;
+}
+
+.add-btn {
+    background: rgb(93,93,214);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: #4a4ac0;
+}

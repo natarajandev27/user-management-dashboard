@@ -1,0 +1,73 @@
+<div>
+  <h2>Search Users</h2>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      [formControl]="searchControl"
+      placeholder="Search Users.."
+    />
+    <button class="add-btn"(click)="openDialog()">Add Users</button>
+  </div>
+
+  @if (isLoading$ | async) {
+    <div>Loading Users..</div>
+  }
+  @if (errorMessage$ | async; as errorMessage) {
+    <div>{{ errorMessage }}</div>
+  }
+  @if (results$ | async; as results) {
+    @if (results.length === 0 && !(isLoading$ | async)) {
+      <div>No users found.</div>
+    }
+    @for (user of results; track user.id) {
+      <div class="user-card">
+        <p class="user-name">{{ user.name }}</p>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+    }
+  }
+
+  <p-dialog header="Add User" [modal]="true" [(visible)]="visible">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <label for="name">Name:</label>
+      <input formControlName="name" id="name" type="text" /><br /><br />
+      @if (
+        userForm.get("name")?.hasError("required") &&
+        userForm.get("name")?.touched
+      ) {
+        <p>Name is required</p>
+      }
+
+      <label for="email">Email:</label>
+      <input formControlName="email" id="email" type="email" /><br /><br />
+      @if (
+        userForm.get("email")?.hasError("required") &&
+        userForm.get("email")?.touched
+      ) {
+        <p>Email is required</p>
+      }
+      @if (userForm.get("email")?.invalid && userForm.get("email")?.touched) {
+        <p>Email is invalid</p>
+      }
+
+      <label for="phone">Phone:</label>
+      <input formControlName="phone" id="phone" type="tel" /><br /><br />
+      @if (
+        userForm.get("phone")?.hasError("required") &&
+        userForm.get("phone")?.touched
+      ) {
+        <p>Phone is required</p>
+      }
+      <br />
+      <div class="card flex justify-center">
+        <p-button label="Submit" type="submit" />
+        <p-button
+          label="Cancel"
+          (click)="onCancel()"
+          class="p-button-secondary"
+        />
+      </div>
+    </form>
+  </p-dialog>
+</div>

@@ -1,0 +1,102 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.header {
+    background-color: rgb(93, 93, 214);
+    padding: 16px 24px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.body-container {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #f4f4f4;
+    padding: 16px;
+    min-height: 100%;
+}
+
+.sidebar ul>li {
+    list-style: none;
+    padding: 12px 8px;
+    cursor: pointer;
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+}
+
+.global-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  z-index: 9999;
+}
+
+.logout-btn {
+    background: white;
+    color: rgb(93,93,214);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.sidebar ul > li:hover {
+    background: #e8e8e8;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+
+    .body-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        min-height: unset;
+        padding: 8px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .sidebar ul>li {
+        padding: 8px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+}
