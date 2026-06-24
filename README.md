@@ -4,7 +4,7 @@ A full-featured Angular 17 application
 with NgRx state management.
 
 ## 🚀 Live Demo
-https://6a3b9cf2cf486a71dc8f7795--stalwart-praline-c15934.netlify.app/login 
+https://nat-user-management-dashboard.netlify.app/
 
 ## ✨ Features
 - 🔐 Login + Auth Guard
